@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Pointer } from "lucide-react";
 import AmbientCanvas from "./AmbientCanvas";
 
 /* eslint-disable @next/next/no-img-element */
@@ -104,11 +105,15 @@ export default function Cover({
       {/* Soft ivory-sage radial flare as curtains begin opening */}
       <div className="cover-flare" aria-hidden />
 
+      {/* Soft vignette that dims the curtains so the seal stands out */}
+      <div className="cover-spotlight" aria-hidden />
+
       {/* Centered Royal SK Crest Seal */}
       <div className="cover-ribbon-layer">
         <div className="cover-ribbon-wrap">
           <span className="cover-ribbon-halo" aria-hidden />
           <span className="cover-ribbon-ring" aria-hidden />
+          <span className="cover-ribbon-ring cover-ribbon-ring-late" aria-hidden />
           <button
             type="button"
             className="cover-ribbon-btn"
@@ -125,6 +130,10 @@ export default function Cover({
               decoding="sync"
             />
           </button>
+          <span className="cover-tap-hint" aria-hidden>
+            <Pointer className="cover-tap-icon" strokeWidth={1.6} />
+            Tap to Open
+          </span>
         </div>
       </div>
     </div>
